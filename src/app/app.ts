@@ -9,4 +9,20 @@ import { RouterOutlet } from '@angular/router';
 })
 export class App {
   protected readonly title = signal('keesa-express-llc');
+
+  loading = true;
+
+  ngOnInit() {
+    setTimeout(() => {
+      const loader = document.getElementById('page-loader');
+      if (loader) {
+        loader.style.opacity = '0';
+
+        setTimeout(() => {
+          loader.style.display = 'none';
+        }, 700); // fade-out duration
+      }
+    }, 1000); // show loader for 1 second
+  }
+
 }

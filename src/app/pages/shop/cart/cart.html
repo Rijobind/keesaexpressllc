@@ -1,0 +1,132 @@
+<div class="flex flex-col min-h-screen bg-gray-50">
+    <header class="top-0 left-0 w-full z-25">
+        <app-header></app-header>
+    </header>
+
+    <div class="min-h-screen bg-gray-50 py-12 ">
+        <div class="text-center mb-12" data-aos="fade-up">
+            <h2 class="text-sm font-semibold text-indigo-600 tracking-widest uppercase mb-2">
+                Cart
+            </h2>
+
+            <p class="text-3xl font-bold text-gray-800">
+                Your Selected Products
+            </p>
+
+            <p class="text-gray-500 text-sm max-w-2xl mx-auto mt-3">
+                Review and manage the products you’ve added before checkout
+            </p>
+        </div>
+
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-3 gap-10 px-6">
+
+            <div class="lg:col-span-2 bg-white shadow-lg rounded-xl p-6 border border-gray-200">
+
+                <h2 class="text-xl font-bold text-gray-800 mb-6 border-b pb-3">PRODUCT</h2>
+
+                <div class="space-y-6">
+                    <div *ngFor="let item of cartItems; let i = index" class="flex gap-6 items-center pb-6 border-b">
+
+                        <img [src]="item.image" class="w-24 h-24 rounded-lg shadow">
+
+                        <div class="flex-1">
+                            <h3 class="text-lg font-semibold text-gray-800">{{ item.name }}</h3>
+                            <p class="text-gray-500 text-sm">Color: {{ item.color }} &nbsp; Size: {{ item.size }}</p>
+
+                            <button class="text-red-500 text-sm mt-1 hover:underline flex items-center gap-1"
+                                (click)="removeItem(i)">
+                                <i class="bi bi-trash"></i> Remove
+                            </button>
+                        </div>
+
+                        <div class="w-24 text-right font-semibold text-gray-700">
+                            ${{ item.price }}
+                        </div>
+
+                        <div class="flex items-center border rounded-lg divide-x overflow-hidden">
+                            <button class="px-3 py-1 bg-gray-100 hover:bg-gray-200" (click)="decreaseQty(i)">−</button>
+                            <span class="px-4">{{ item.qty }}</span>
+                            <button class="px-3 py-1 bg-gray-100 hover:bg-gray-200" (click)="increaseQty(i)">+</button>
+                        </div>
+
+                        <div class="w-24 text-right font-bold text-indigo-600">
+                            ${{ item.price * item.qty }}
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="flex mt-6 gap-4">
+                    <input [(ngModel)]="coupon" placeholder="Coupon code" class="flex-1 border px-4 py-3 rounded-lg" />
+                    <button class="bg-indigo-600 text-white px-6 py-3 rounded-lg hover:bg-indigo-700"
+                        (click)="applyCoupon()">Apply</button>
+                </div>
+
+                <div class="flex justify-end gap-4 mt-6">
+                    <button class="flex items-center gap-2 px-5 py-3 rounded-lg border hover:bg-gray-100"
+                        (click)="updateCart()">
+                        <i class="bi bi-arrow-clockwise"></i> Update
+                    </button>
+                    <button class="flex items-center gap-2 px-5 py-3 rounded-lg border text-red-500 hover:bg-red-50"
+                        (click)="clearCart()">
+                        <i class="bi bi-trash"></i> Clear
+                    </button>
+                </div>
+            </div>
+
+            <div class="bg-white shadow-lg rounded-xl h-fit p-6 border border-gray-200 sticky top-24">
+
+                <h3 class="text-xl font-bold text-gray-800 border-b pb-3 mb-4">Order Summary</h3>
+
+                <div class="space-y-3 text-gray-700">
+                    <div class="flex justify-between">
+                        <span>Subtotal</span>
+                        <span>$ {{ subtotal }}</span>
+                    </div>
+
+                    <div class="flex flex-col gap-2 text-sm">
+                        <label class="flex items-center gap-2">
+                            <input type="radio" name="shipping" value="4.99" [(ngModel)]="shipping" /> Standard Delivery
+                            – $4.99
+                        </label>
+                        <label class="flex items-center gap-2">
+                            <input type="radio" name="shipping" value="12.99" [(ngModel)]="shipping" /> Express Delivery
+                            – $12.99
+                        </label>
+                        <label class="flex items-center gap-2">
+                            <input type="radio" name="shipping" value="0" [(ngModel)]="shipping" /> Free Shipping
+                            (Orders over $300)
+                        </label>
+                    </div>
+
+                    <div class="flex justify-between">
+                        <span>Tax</span> <span>$ {{ tax }}</span>
+                    </div>
+                    <div class="flex justify-between text-green-600">
+                        <span>Discount</span> <span> - $ {{ discount }}</span>
+                    </div>
+                </div>
+
+                <div class="flex justify-between text-xl font-bold text-gray-800 mt-5">
+                    <span>Total</span>
+                    <span class="text-indigo-600">$ {{ total }}</span>
+                </div>
+
+                <button (click)="ProceedToCheckout()"
+                    class="w-full mt-6 bg-blue-600 hover:bg-blue-700 text-white font-semibold py-4 rounded-lg shadow-md transition">
+                    Proceed to Checkout →
+                </button>
+
+                <button (click)="onProduct()"
+                    class="w-full mt-3 text-gray-700 py-3 rounded-lg border hover:bg-gray-100">
+                    ← Continue Shopping
+                </button>
+            </div>
+        </div>
+    </div>
+
+
+    <footer>
+        <app-footer></app-footer>
+    </footer>
+</div>

@@ -1,0 +1,106 @@
+<section class="bg-gray-50" [class.sticky]="sticky_header">
+    <div class="header-wrapper shadow-md">
+
+        <div class="max-w-7xl mx-auto px-4 md:px-8">
+            <div class="flex items-center justify-between h-20">
+                <div class="flex items-center cursor-pointer">
+                    <a href="/">
+                        <img src="logo.png" class="h-12 w-auto" alt="Logo">
+                    </a>
+                </div>
+                <div class="hidden md:flex items-center gap-10 font-medium text-gray-700">
+
+
+                    <a href="/" class="nav-link cursor-pointer">Home</a>
+                    <a (click)="onSoftwareDevelopemnt()" class="nav-link cursor-pointer">Software Development</a>
+                    <a (click)="onContact()" class="nav-link cursor-pointer">Contact Us</a>
+                    <div class="relative group">
+                        <a class="nav-link cursor-pointer flex items-center gap-1">
+                            Legal
+                            <i class="bi bi-chevron-down text-sm"></i>
+                        </a>
+
+                        <div
+                            class="dropdown-ui hidden group-hover:block absolute top-8 left-0 w-56 bg-white shadow-lg rounded-xl py-3 z-50 animate-fadein">
+
+                            <ul class="text-sm text-gray-700">
+                                <li (click)="onTermsOfService()" class="dropdown-item">Terms of Service</li>
+                                <li (click)="onReturnsPolicy()" class="dropdown-item">Returns Policy</li>
+                                <li (click)="onAcceptableUse()" class="dropdown-item">Acceptable Use Policy</li>
+                                <li (click)="onCookiePolicy()" class="dropdown-item">Cookie Policy</li>
+                                <li (click)="onCancellationsAndBilling()" class="dropdown-item">Cancellations & Billing
+                                </li>
+                                <li (click)="onPrivacyPolicy()" class="dropdown-item">Privacy Policy</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right CTA -->
+                <div class="hidden md:flex items-center">
+                    <a (click)="onCart()"
+                        class="inline-flex items-center gap-2 cursor-pointer  mr-2 text-indigo-600 font-medium px-3 py-0.5 rounded-xl transition-all duration-300 hover:bg-indigo-100 hover:text-indigo-500 hover:shadow-md">
+                        Cart <i class="bi bi-bag text-lg"></i>
+                    </a>
+                    <a (click)="onShop()"
+                        class="inline-flex items-center gap-2 cursor-pointer  mr-2 text-indigo-600 font-medium px-3 py-0.5 rounded-xl transition-all duration-300 hover:bg-indigo-100 hover:text-indigo-500 hover:shadow-md">
+                        Shop <i class="bi bi-cart text-lg"></i>
+                    </a>
+                    <a (click)="onSignIn()"
+                        class="inline-flex items-center gap-2 cursor-pointer border-2 border-indigo-600 text-indigo-600 font-medium px-3 py-0.5 rounded-xl transition-all duration-300 hover:bg-indigo-600 hover:text-white hover:shadow-lg">
+                        Sign In <i class="bi bi-arrow-right text-lg"></i>
+                    </a>
+                </div>
+
+                <!-- Mobile Hamburger -->
+                <div class="md:hidden">
+                    <button (click)="toggleMobileMenu()">
+                        <svg class="w-7 h-7 text-gray-700" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                    </button>
+                </div>
+
+            </div>
+
+            <!-- Mobile Menu -->
+            <div *ngIf="isMobileMenuOpen" class="mobile-menu-ui animate-fadein">
+
+                <!-- How It Works Mobile -->
+
+
+                <a class="mobile-link block py-3 border-b">Home</a>
+                <a class="mobile-link block py-3 border-b">Contact Us</a>
+                <div class="border-b pb-3">
+                    <div class="flex justify-between items-center cursor-pointer" (click)="toggleMobileDropdown('how')">
+                        <span class="mobile-link">Legal</span>
+                        <i class="bi" [ngClass]="mobileDropdown === 'how' ? 'bi-chevron-up' : 'bi-chevron-down'"></i>
+                    </div>
+
+                    <ul *ngIf="mobileDropdown === 'how'" class="mt-3 space-y-2 pl-3 text-gray-600 text-sm">
+                        <li class="dropdown-item-sm">Terms of Service</li>
+                        <li class="dropdown-item-sm">Returns Policy</li>
+                        <li class="dropdown-item-sm">Acceptable Use Policy</li>
+                        <li class="dropdown-item-sm">Cookie Policy</li>
+                        <li class="dropdown-item-sm">Cancellations & Billing</li>
+                        <li class="dropdown-item-sm">Privacy Policy</li>
+                    </ul>
+                </div>
+
+                <!-- Buttons -->
+                <div class="flex flex-col items-center gap-3 mt-5">
+                    <button class="w-full py-2 text-center rounded-xl font-semibold bg-blue-600 text-white">
+                        Login
+                    </button>
+                    <button
+                        class="w-full py-2 text-center rounded-xl border font-semibold text-blue-600 border-blue-600">
+                        Sign Up
+                    </button>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+</section>
